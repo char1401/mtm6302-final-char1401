@@ -3,14 +3,21 @@
     box-sizing: border-box;
 }
 
+/* Tells the browser to hide any HTML element that has the hidden attribute */
+[hidden] {
+    display: none !important;
+}
+
 body {
     margin: 0;
     font-family: Arial, sans-serif;
     background-color: #f5f6fa;
     color: #101735;
+    line-height: 1.45;
 }
 
-button, input {
+button,
+input {
     font: inherit;
 }
 
@@ -18,48 +25,64 @@ button {
     cursor: pointer;
 }
 
-/* Header */
+button:focus-visible,
+input:focus-visible {
+    outline: 3px solid #f0a629;
+    outline-offset: 3px;
+}
+
+/* Header/Nav */
 .header {
     background-color: #3049a0;
     color: white;
-    padding: 20px 30px;
+    min-height: 78px;
+    padding: 16px 30px;
     display: flex;
     justify-content: space-between;
     align-items: center;
+    gap: 20px;
     flex-wrap: wrap;
 }
 
 .header h1 {
     margin: 0;
     font-size: 28px;
+    line-height: 1.2;
 }
 
 .header nav {
     display: flex;
-    gap: 15px;
+    align-items: center;
+    gap: 10px;
     flex-wrap: wrap;
 }
 
-.header button {
+.header nav button {
     background: transparent;
     color: white;
-    border: none;
-    padding: 12px;
+    border: 1px solid transparent;
+    border-radius: 7px;
+    padding: 10px 15px;
+    font-weight: 600;
+}
+
+.header nav button:hover {
+    background-color: #5068b5;
 }
 
 /* Layout */
 .container {
-    max-width: 1200px;
-    margin: 25px auto;
-    padding: 0 25px;
+    width: min(1200px, calc(100% - 48px));
+    margin: 25px auto 40px;
     display: grid;
-    grid-template-columns: 330px 1fr;
+    grid-template-columns: minmax(280px, 330px) minmax(0, 1fr);
+    align-items: start;
     gap: 20px;
 }
 
-/* The form */
+/* Add assignment form */
 .form-section {
-    background: white;
+    background-color: white;
     border: 1px solid #c5cce3;
     border-radius: 10px;
     padding: 20px;
@@ -67,159 +90,390 @@ button {
 }
 
 .form-section h2 {
-    margin-top: 0;
+    margin: 0 0 18px;
+    font-size: 22px;
 }
 
-form label,
-form legend {
+#assignment-form > label,
+#assignment-form legend {
     display: block;
     font-weight: bold;
-    margin: 15px 0 8px;
+    margin: 14px 0 8px;
 }
 
-form input[type="text"],
-form input[type="date"] {
+#assignment-form > input[type="text"],
+#assignment-form > input[type="date"] {
+    display: block;
     width: 100%;
-    padding: 12px;
+    min-height: 44px;
+    padding: 11px 12px;
+    margin-bottom: 15px;
     border: 1px solid #b8c3df;
     border-radius: 6px;
+    background: white;
 }
 
-fieldset {
+#assignment-form input::placeholder {
+    color: #7a849d;
+}
+
+/* Priority radio buttons */
+#assignment-form fieldset {
     border: none;
     padding: 0;
+    margin: 0;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px 16px;
 }
 
-fieldset label {
-    display: inline-block;
-    margin-right: 12px;
-    font-weight: normal;
-}
-
-form button {
+#assignment-form fieldset legend {
     width: 100%;
-    margin-top: 20px;
-    padding: 14px;
+    margin: 0 0 8px;
+}
+
+#assignment-form fieldset label {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    margin: 0;
+    font-weight: normal;
+    white-space: nowrap;
+}
+
+#assignment-form input[type="radio"] {
+    accent-color: #3049a0;
+    margin: 0;
+}
+
+/* Add assignment button */
+#assignment-form button[type="submit"] {
+    width: 100%;
+    min-height: 47px;
+    margin-top: 22px;
+    padding: 12px;
     color: white;
-    background: #3049a0;
+    background-color: #3049a0;
     border: none;
     border-radius: 7px;
+    font-weight: bold;
 }
 
-/* Assignment cards */
-.assignment-card {
-    background: white;
-    border: 1px solid #c5cce3;
-    padding: 18px;
-    display: flex;
-    align-items: center;
-    gap: 15px;
-    flex-wrap: wrap;
+#assignment-form button[type="submit"]:hover {
+    background-color: #263d8e;
 }
 
-.assignment-details {
-    flex: 1;
+.assignments-section {
     min-width: 0;
 }
 
+.assignments-section > h2 {
+    margin: 18px 0 14px;
+    font-size: 24px;
+}
+
+/* Success message */
+.message.success,
+.success-message {
+    background-color: #d9f5e2;
+    color: #17643b;
+    border: 1px solid #b4e3c2;
+    padding: 13px 15px;
+    border-radius: 7px;
+    margin: 0 0 18px;
+    font-weight: 600;
+}
+
+/* Error message */
+.error-message {
+    color: #b42318;
+    margin: 8px 0;
+    font-weight: 600;
+}
+
+/* Empty state */
+.empty-state {
+    color: #596581;
+    background-color: white;
+    border: 1px dashed #c5cce3;
+    border-radius: 8px;
+    padding: 22px;
+    text-align: center;
+}
+
+/* Assignment card */
+.assignment-card {
+    background-color: white;
+    border: 1px solid #c5cce3;
+    border-bottom: none;
+    padding: 16px;
+    display: grid;
+    grid-template-columns: 24px minmax(0, 1fr) auto auto;
+    align-items: center;
+    gap: 12px;
+    min-height: 115px;
+}
+
+/* Rounded card corners */
+.assignment-card:first-of-type {
+    border-radius: 9px 9px 0 0;
+}
+
+.assignment-card:last-of-type {
+    border-bottom: 1px solid #c5cce3;
+    border-radius: 0 0 9px 9px;
+}
+
+/* Checkbox */
+.assignment-card > input[type="checkbox"] {
+    width: 19px;
+    height: 19px;
+    margin: 0;
+    accent-color: #3049a0;
+    cursor: pointer;
+}
+
+/* Assignment details */
+.assignment-details {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 5px;
+}
+
 .assignment-details h3 {
-    margin: 0 0 8px;
+    margin: 0;
+    font-size: 17px;
+    line-height: 1.4;
+    overflow-wrap: anywhere;
 }
 
 .assignment-details p {
     margin: 0;
+    font-size: 14px;
+    line-height: 1.5;
+    color: #293653;
     overflow-wrap: anywhere;
 }
 
-.completed h3 {
-    text-decoration: line-through;
-}
-
-/* Assignment priority */
+/* Priority badges */
 .priority {
-    padding: 8px 12px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: fit-content;
+    padding: 6px 12px;
+    margin-top: 2px;
     border-radius: 20px;
+    font-size: 13px;
     font-weight: bold;
+    line-height: 1.2;
+    white-space: nowrap;
 }
 
 .high {
-    background: #ffd9df;
+    background-color: #ffd9df;
     color: #a21d32;
 }
 
 .medium {
-    background: #ffe4a0;
+    background-color: #ffe4a0;
     color: #624500;
 }
 
 .low {
-    background: #d5f4df;
+    background-color: #d5f4df;
     color: #17643b;
 }
 
-/* Messages */
-.success-message {
-    background: #d9f5e2;
-    color: #17643b;
-    padding: 15px;
-    border-radius: 7px;
+/* Completed assignment */
+.assignment-card.completed .assignment-details h3 {
+    text-decoration: line-through;
+    color: #737d96;
 }
 
-.error-message {
-    color: #b42318;
+/* Action buttons */
+.assignment-card > button {
+    min-height: 38px;
+    padding: 8px 12px;
+    border: 1px solid #aebbe0;
+    border-radius: 6px;
+    background-color: #f8f9ff;
+    color: #203b8e;
+    font-size: 13px;
+    font-weight: 600;
+    white-space: nowrap;
 }
 
-/* Keyboard access */
-button:focus-visible,
-input:focus-visible {
-    outline: 3px solid #f0a629;
-    outline-offset: 3px;
+.assignment-card > button:hover {
+    background-color: #e9edff;
+    border-color: #8196d9;
 }
 
-/* Tablet media query*/
+/* Assignment count */
+.assignments-section > p:last-child {
+    margin: 14px 0 0;
+    color: #596581;
+    font-size: 14px;
+}
+
+/* Empty, error, and success states */
+.container > .empty-state,
+.container > .error-message,
+.container > .success-message {
+    grid-column: 1 / -1;
+}
+
+/* Tablet media query */
 @media (max-width: 900px) {
     .container {
+        width: min(760px, calc(100% - 40px));
         grid-template-columns: 1fr;
+        gap: 20px;
     }
 
     .form-section {
         width: 100%;
     }
+
+    .assignments-section > h2 {
+        margin-top: 5px;
+    }
+
+    .assignment-card {
+        grid-template-columns: 24px minmax(0, 1fr) auto;
+        grid-template-rows: auto auto;
+        gap: 8px 12px;
+    }
+
+    .assignment-card > input[type="checkbox"] {
+        grid-column: 1;
+        grid-row: 1 / 3;
+    }
+
+    .assignment-details {
+        grid-column: 2 / 4;
+        grid-row: 1;
+    }
+
+    .assignment-card > button:first-of-type {
+        grid-column: 2;
+        grid-row: 2;
+        justify-self: start;
+    }
+
+    .assignment-card > button:last-of-type {
+        grid-column: 3;
+        grid-row: 2;
+        justify-self: end;
+    }
 }
 
-/* Mobile media query*/
+/* Mobile media query */
 @media (max-width: 600px) {
     .header {
-        padding: 15px;
+        padding: 14px 16px;
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 10px;
     }
 
     .header h1 {
-        font-size: 22px;
+        font-size: 23px;
     }
 
     .header nav {
         width: 100%;
-        flex-direction: column;
+        gap: 4px;
+    }
+
+    .header nav button {
+        padding: 8px 10px;
+        font-size: 13px;
     }
 
     .container {
-        padding: 0 15px;
-        margin: 15px auto;
+        width: calc(100% - 28px);
+        margin: 15px auto 30px;
+        gap: 15px;
+    }
+
+    .form-section {
+        padding: 15px;
+    }
+
+    .form-section h2 {
+        font-size: 20px;
+    }
+
+    #assignment-form > input[type="text"],
+    #assignment-form > input[type="date"] {
+        min-height: 42px;
+        font-size: 14px;
+    }
+
+    #assignment-form fieldset {
+        gap: 9px 13px;
+    }
+
+    #assignment-form button[type="submit"] {
+        margin-top: 17px;
+    }
+
+    .assignments-section > h2 {
+        font-size: 21px;
     }
 
     .assignment-card {
-        gap: 10px;
+        grid-template-columns: 21px minmax(0, 1fr);
+        grid-template-rows: auto auto auto;
+        gap: 8px 10px;
+        padding: 12px;
+    }
+
+    .assignment-card > input[type="checkbox"] {
+        grid-column: 1;
+        grid-row: 1 / 4;
+        align-self: start;
+        margin-top: 3px;
     }
 
     .assignment-details {
-        flex-basis: 70%;
+        grid-column: 2;
+        grid-row: 1;
+        gap: 4px;
+    }
+
+    .assignment-details h3 {
+        font-size: 15px;
+    }
+
+    .assignment-details p {
+        font-size: 13px;
     }
 
     .priority {
         font-size: 12px;
+        padding: 5px 10px;
     }
 
-    form button {
-        width: 100%;
+    .assignment-card > button:first-of-type {
+        grid-column: 2;
+        grid-row: 2;
+        justify-self: start;
+    }
+
+    .assignment-card > button:last-of-type {
+        grid-column: 2;
+        grid-row: 3;
+        justify-self: start;
+    }
+
+    .message.success,
+    .success-message {
+        font-size: 13px;
+        padding: 10px 12px;
     }
 }
