@@ -1,0 +1,225 @@
+/* General styling */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background-color: #f5f6fa;
+    color: #101735;
+}
+
+button, input {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+/* Header */
+.header {
+    background-color: #3049a0;
+    color: white;
+    padding: 20px 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.header h1 {
+    margin: 0;
+    font-size: 28px;
+}
+
+.header nav {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.header button {
+    background: transparent;
+    color: white;
+    border: none;
+    padding: 12px;
+}
+
+/* Layout */
+.container {
+    max-width: 1200px;
+    margin: 25px auto;
+    padding: 0 25px;
+    display: grid;
+    grid-template-columns: 330px 1fr;
+    gap: 20px;
+}
+
+/* The form */
+.form-section {
+    background: white;
+    border: 1px solid #c5cce3;
+    border-radius: 10px;
+    padding: 20px;
+    height: fit-content;
+}
+
+.form-section h2 {
+    margin-top: 0;
+}
+
+form label,
+form legend {
+    display: block;
+    font-weight: bold;
+    margin: 15px 0 8px;
+}
+
+form input[type="text"],
+form input[type="date"] {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #b8c3df;
+    border-radius: 6px;
+}
+
+fieldset {
+    border: none;
+    padding: 0;
+}
+
+fieldset label {
+    display: inline-block;
+    margin-right: 12px;
+    font-weight: normal;
+}
+
+form button {
+    width: 100%;
+    margin-top: 20px;
+    padding: 14px;
+    color: white;
+    background: #3049a0;
+    border: none;
+    border-radius: 7px;
+}
+
+/* Assignment cards */
+.assignment-card {
+    background: white;
+    border: 1px solid #c5cce3;
+    padding: 18px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.assignment-details {
+    flex: 1;
+    min-width: 0;
+}
+
+.assignment-details h3 {
+    margin: 0 0 8px;
+}
+
+.assignment-details p {
+    margin: 0;
+    overflow-wrap: anywhere;
+}
+
+.completed h3 {
+    text-decoration: line-through;
+}
+
+/* Assignment priority */
+.priority {
+    padding: 8px 12px;
+    border-radius: 20px;
+    font-weight: bold;
+}
+
+.high {
+    background: #ffd9df;
+    color: #a21d32;
+}
+
+.medium {
+    background: #ffe4a0;
+    color: #624500;
+}
+
+.low {
+    background: #d5f4df;
+    color: #17643b;
+}
+
+/* Messages */
+.success-message {
+    background: #d9f5e2;
+    color: #17643b;
+    padding: 15px;
+    border-radius: 7px;
+}
+
+.error-message {
+    color: #b42318;
+}
+
+/* Keyboard access */
+button:focus-visible,
+input:focus-visible {
+    outline: 3px solid #f0a629;
+    outline-offset: 3px;
+}
+
+/* Tablet media query*/
+@media (max-width: 900px) {
+    .container {
+        grid-template-columns: 1fr;
+    }
+
+    .form-section {
+        width: 100%;
+    }
+}
+
+/* Mobile media query*/
+@media (max-width: 600px) {
+    .header {
+        padding: 15px;
+    }
+
+    .header h1 {
+        font-size: 22px;
+    }
+
+    .header nav {
+        width: 100%;
+        flex-direction: column;
+    }
+
+    .container {
+        padding: 0 15px;
+        margin: 15px auto;
+    }
+
+    .assignment-card {
+        gap: 10px;
+    }
+
+    .assignment-details {
+        flex-basis: 70%;
+    }
+
+    .priority {
+        font-size: 12px;
+    }
+
+    form button {
+        width: 100%;
+    }
+}

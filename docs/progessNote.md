@@ -14,3 +14,6 @@ The interface includes:
 - Assignment filters
 - Clear All button
 - Success, error, and empty-state messages
+
+I also created the CSS stylesheet and worked on making the interface responsive for desktop, tablet, and mobile screens.
+
