@@ -22,7 +22,20 @@ The interface was developed using the approved Milestone 2 wireframes.
 Any changes made during development will be documented here, including the reasons for those changes.
 
 3. Remaining JavaScript Tasks
----
+The following tasks remain to be implemented:
+- Create the assignment data structure
+- Select the required HTML elements
+- Load saved assignments from Local Storage
+- Validate assignment information
+- Add new assignments
+- Display assignments
+- Save assignments automatically
+- Allow assignments to be marked completed or incomplete
+- Implement assignment filters
+- Implement individual assignment deletion
+- Implement Clear All confirmation
+- Handle Local Storage failures
+- Update assignment counts and empty states
 
 4. Testing and Known Issues
 Testing will include:
@@ -33,16 +46,6 @@ Testing will include:
 - Published website verification
 
 Known issues and any incomplete interface elements will be documented here.
-
-4. Testing and Known Issues
-Testing will include:
-- Desktop, tablet, and mobile layouts
-- Keyboard navigation and visible focus
-- Form labels and accessibility
-- Browser console errors
-- Published website verification
-
-Known issues and any incomplete interface elements will be documented here
 
 5. Client Communication
 I previously contacted the client by email regarding the unresolved questions from Milestone 2.
