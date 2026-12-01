@@ -17,3 +17,36 @@ The interface includes:
 
 I also created the CSS stylesheet and worked on making the interface responsive for desktop, tablet, and mobile screens.
 
+2. Changes From the Original Plan
+The interface was developed using the approved Milestone 2 wireframes.
+Any changes made during development will be documented here, including the reasons for those changes.
+
+3. Remaining JavaScript Tasks
+---
+
+4. Testing and Known Issues
+Testing will include:
+- Desktop, tablet, and mobile layouts
+- Keyboard navigation and visible focus
+- Form labels and accessibility
+- Browser console errors
+- Published website verification
+
+Known issues and any incomplete interface elements will be documented here.
+
+4. Testing and Known Issues
+Testing will include:
+- Desktop, tablet, and mobile layouts
+- Keyboard navigation and visible focus
+- Form labels and accessibility
+- Browser console errors
+- Published website verification
+
+Known issues and any incomplete interface elements will be documented here
+
+5. Client Communication
+I previously contacted the client by email regarding the unresolved questions from Milestone 2.
+A response had not been received when the Milestone 2 document was prepared. Any new feedback or decisions will be added here.
+
+6. Next Steps
+Complete the remaining JavaScript functionality in dependency order, test all required interactions, fix any issues, and prepare the final project submission.
