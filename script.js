@@ -1,202 +1,468 @@
-// Study Track 
-
+// StudyTrack - Assignment Tracker
 // =====================================
-// 1.Variable and application structure outline
+// 1. Variables and application structure
 // =====================================
-// Create an empty array to store assignments.
-// Each assignment will be an object containing:
+// Store all assignments.
+// Each assignment contains:
 // id, title, course, dueDate, priority, completed.
+let assignments = [];
 
-// Example:
-// {
-//   id: "assignment-001",
-//   title: "Client Project Brief",
-//   course: "Web Development",
-//   dueDate: "2026-11-24",
-//   priority: "High",
-//   completed: false
-// }
+// Store the current filter.
+let currentFilter = "All";
 
-// Create a variable for the active filter.
-// Default value: "All".
+// Local Storage key.
+const STORAGE_KEY = "studyTrackAssignments";
 
-// Set the Local Storage key to:
-// "studyTrackAssignments".
+// Sample assignments for the first time the website opens.
+const sampleAssignments = [
+    {
+        id: "1",
+        title: "Client Project Brief",
+        course: "Web Development",
+        dueDate: "2026-11-24",
+        priority: "High",
+        completed: false
+    },
+    {
+        id: "2",
+        title: "JavaScript Exercise",
+        course: "Programming",
+        dueDate: "",
+        priority: "Medium",
+        completed: true
+    },
+    {
+        id: "3",
+        title: "Typography Practice",
+        course: "Graphic Design",
+        dueDate: "2026-12-01",
+        priority: "Low",
+        completed: false
+    }
+];
 
 // =====================================
 // 2. Select HTML elements
 // =====================================
-// Select the assignment form.
-// Select the title input.
-// Select the course input.
-// Select the due date input.
-// Select the priority radio buttons.
-// Select the assignment list container.
-// Select the filter controls.
-// Select the Clear All button.
-// Select the success and error message areas.
+// Form elements.
+const assignmentForm = document.getElementById("assignment-form");
+const titleInput = document.getElementById("title");
+const courseInput = document.getElementById("course");
+const dueDateInput = document.getElementById("due-date");
 
+// Assignment display.
+const assignmentsSection = document.querySelector(".assignments-section");
 
-// =====================================
-// 3. Startup and Initialization
-// =====================================
-// When the page loads:
-// 1. Create an empty assignments array.
-// 2. Check Local Storage for saved assignments.
-// 3. If saved assignments exist, restore them.
-// 4. If no saved assignments exist, keep the array empty.
-// 5. Set the active filter to "All".
-// 6. Display the assignments.
-// 7. Display the correct empty state if necessary.
-// 8. Set the priority field to Medium.
+// Feedback messages.
+const successMessage = document.querySelector(".success-message");
+const errorMessage = document.querySelector(".error-message");
+const emptyState = document.querySelector(".empty-state");
+
+// Navigation buttons.
+const filterButtons = document.querySelectorAll(".header nav button");
 
 // =====================================
-// 4. Validate assignment form inputs
+// 3. Save and load assignments
 // =====================================
-// Create validateAssignment().
+// Save all assignments to Local Storage.
+function saveAssignments() {
+    try {
+        localStorage.setItem(
+            STORAGE_KEY,
+            JSON.stringify(assignments)
+        );
+        return true;
+    } catch (error) {
+        console.error("Could not save assignments:", error);
+        showError("Your changes could not be saved. Keep this page open and try again.");
+        return false;
+    }
+}
 
-// 1. Read the title and course inputs.
-// 2. Remove spaces from the beginning and end.
-// 3. Check that the title is not empty.
-// 4. Check that the course is not empty.
-// 5. Check that both contain at least one letter or number.
-// 6. Check title length is between 1 and 100 characters.
-// 7. Check course length is between 1 and 80 characters.
-// 8. Check that priority is Low, Medium, or High.
-// 9. Check that an entered due date is a real calendar date.
-// 10. Allow past dates.
-// 11. Show specific errors beside invalid fields.
-// 12. Return true if everything is valid.
-// 13. Otherwise return false.
-
-// =====================================
-// 4. Assignments (F1)
-// =====================================
-// When the form is submitted:
-
-// 1. Prevent the page from refreshing.
-// 2. Read the form information.
-// 3. Call validateAssignment().
-// 4. Stop if the information is invalid.
-// 5. Create a new assignment object.
-// 6. Generate a unique ID.
-// 7. Set completed to false.
-// 8. Add the new assignment to the beginning
-//    of the assignments array.
-// 9. Save the assignments.
-// 10. Change the filter to All.
-// 11. Update the displayed assignment list.
-// 12. Clear the form fields.
-// 13. Reset priority to Medium.
-// 14. Display "Assignment added".
-
-
-// =====================================
-// 6. Save and load data
-// =====================================
-// Create saveAssignments().
-
-// 1. Convert the assignments array into JSON.
-// 2. Save it using the Local Storage key:
-//    "studyTrackAssignments".
-// 3. If saving fails, display:
-//    "Your changes could not be saved.
-//     Keep this page open and try again."
-// 4. Do not show a success message if saving fails.
-
-// Create loadAssignments().
-
-// 1. Retrieve saved assignments from Local Storage.
-// 2. Convert the saved JSON back into an array.
-// 3. Restore the assignments when available.
-// 4. Use an empty array if nothing has been saved.
-
+// Load assignments from Local Storage.
+function loadAssignments() {
+    const savedData = localStorage.getItem(STORAGE_KEY);
+    if (savedData !== null) {
+        try {
+            const parsedData = JSON.parse(savedData);
+            if (Array.isArray(parsedData)) {
+                assignments = parsedData;
+            } else {
+                assignments = [];
+            }
+        } catch (error) {
+            console.error("Could not load saved assignments:", error);
+            assignments = [...sampleAssignments];
+            saveAssignments();
+        }
+    } else {
+        // Show sample assignments on the first visit.
+        assignments = [...sampleAssignments];
+        saveAssignments();
+    }
+}
 
 // =====================================
-// 7. Display assignments
+// 4. Display assignments
 // =====================================
-// Create renderAssignments().
+function displayAssignments() {
+    // Remove previously displayed assignment cards.
+    document.querySelectorAll(".assignment-card").forEach(card => {
+        card.remove();
+    });
+    // Get the assignments section heading.
+    const heading = assignmentsSection.querySelector("h2");
+    // Get the assignment count paragraph.
+    const countText = assignmentsSection.querySelector(
+        "p:not(.empty-state)"
+    );
 
-// 1. Clear the existing assignment display.
-// 2. Get assignments matching the active filter.
-// 3. Create an assignment card for each result.
-// 4. Display its title, course, due date, and priority.
-// 5. Display its completion checkbox.
-// 6. Display its delete button.
-// 7. Apply completed styling when necessary.
-// 8. Update the assignment count.
-// 9. Display an empty-state message when necessary.
+    // Filter assignments.
+    let filteredAssignments = assignments;
+    if (currentFilter === "Incomplete") {
+        filteredAssignments = assignments.filter(
+            assignment => !assignment.completed
+        );
+    }
+    if (currentFilter === "Completed") {
+        filteredAssignments = assignments.filter(
+            assignment => assignment.completed
+        );
+    }
+
+    // Update assignment heading.
+    heading.textContent =
+        `Assignments (${filteredAssignments.length})`;
+
+    // Update assignment count.
+    if (countText) {
+        countText.textContent =
+            `Showing ${filteredAssignments.length} of ${assignments.length} assignments`;
+    }
+
+    // Show the empty state when there are no assignments.
+    emptyState.hidden = assignments.length !== 0;
+
+    // Create a message for filters with no matching assignments.
+    let noResults = document.getElementById("no-results");
+    if (!noResults) {
+        noResults = document.createElement("p");
+        noResults.id = "no-results";
+        noResults.className = "empty-state";
+        assignmentsSection.appendChild(noResults);
+    }
+    noResults.hidden =
+        filteredAssignments.length !== 0 || assignments.length === 0;
+    noResults.textContent =
+        `No ${currentFilter.toLowerCase()} assignments found.`;
+
+    // Create a card for EVERY assignment.
+    filteredAssignments.forEach(assignment => {
+        // Create assignment card.
+        const card = document.createElement("article");
+        card.className = "assignment-card";
+        if (assignment.completed) {
+            card.classList.add("completed");
+        }
+
+        // Create completion checkbox.
+        const checkbox = document.createElement("input");
+        checkbox.type = "checkbox";
+        checkbox.checked = assignment.completed;
+        checkbox.setAttribute(
+            "aria-label",
+            `Mark ${assignment.title} completed`
+        );
+        checkbox.addEventListener("change", () => {
+            toggleCompletion(assignment.id);
+        });
+
+        // Create assignment details.
+        const details = document.createElement("div");
+        details.className = "assignment-details";
+        const title = document.createElement("h3");
+        title.textContent = assignment.title;
+        const course = document.createElement("p");
+        course.textContent = assignment.dueDate
+            ? `${assignment.course} Due: ${formatDate(assignment.dueDate)}`
+            : `${assignment.course} No due date`;
+        
+        // Create priority label.
+        const priority = document.createElement("span");
+        priority.className =
+            `priority ${assignment.priority.toLowerCase()}`;
+        priority.textContent = assignment.priority;
+        details.append(title, course, priority);
+        
+        // Create complete/incomplete button.
+        const completeButton = document.createElement("button");
+        completeButton.type = "button";
+        completeButton.textContent = assignment.completed
+            ? "Mark Incomplete"
+            : "Mark Complete";
+        completeButton.addEventListener("click", () => {
+            toggleCompletion(assignment.id);
+        });
+
+        // Create delete button.
+        const deleteButton = document.createElement("button");
+        deleteButton.type = "button";
+        deleteButton.textContent = "Delete";
+        deleteButton.setAttribute(
+            "aria-label",
+            `Delete ${assignment.title}`
+        );
+        deleteButton.addEventListener("click", () => {
+            deleteAssignment(assignment.id);
+        });
+
+        // Add all elements to the assignment card.
+        card.append(
+            checkbox,
+            details,
+            completeButton,
+            deleteButton
+        );
+    
+        // Add the card before the assignment count.
+        assignmentsSection.insertBefore(card, countText);
+    });
+}
 
 // =====================================
-// 8. Track completion (F2)
+// 5. Format due dates
 // =====================================
-// When a completion checkbox changes:
+function formatDate(dateString) {
+    const date = new Date(dateString + "T00:00:00");
+    return date.toLocaleDateString("en-CA", {
+        year: "numeric",
+        month: "short",
+        day: "numeric"
+    });
+}
 
-// 1. Identify the assignment using its unique ID.
-// 2. Change its completed value.
-// 3. Update the assignment display.
-// 4. Save the updated assignments.
-// 5. Display a success message.
+// =====================================
+// 6. Validate and add assignments (F1)
+// =====================================
+// Listen for assignment form submission.
+assignmentForm.addEventListener("submit", function(event) {
+    // Prevent the page from refreshing.
+    event.preventDefault();
+    // Read and clean form values.
+    const title = titleInput.value.trim();
+    const course = courseInput.value.trim();
+    const dueDate = dueDateInput.value;
+    const selectedPriority = document.querySelector(
+        'input[name="priority"]:checked'
+    );
+    // Validate required fields.
+    if (!title || !course || !selectedPriority) {
+        showError("Please complete all required fields.");
+        return;
+    }
+    // Validate title and course lengths.
+    if (title.length > 100 || course.length > 80) {
+        showError("Please check the length of your title and course.");
+        return;
+    }
+    // Validate priority.
+    if (!["Low", "Medium", "High"].includes(selectedPriority.value)) {
+        showError("Please select a valid priority.");
+        return;
+    }
+    // Create a new assignment object.
+    const newAssignment = {
+        id: Date.now().toString(),
+        title: title,
+        course: course,
+        dueDate: dueDate,
+        priority: selectedPriority.value,
+        completed: false
+    };
+    // Add the new assignment to the beginning of the array.
+    assignments.unshift(newAssignment);
+    // Save assignments.
+    if (!saveAssignments()) {
+        assignments.shift();
+        return;
+    }
+    // Return to the All filter.
+    currentFilter = "All";
+    // Reset the form.
+    assignmentForm.reset();
+    // Set priority back to Medium.
+    document.querySelector(
+        'input[name="priority"][value="Medium"]'
+    ).checked = true;
+    // Update the assignment display.
+    displayAssignments();
+    // Show confirmation.
+    showSuccess("Assignment added successfully!");
+});
 
+// =====================================
+// 7. Track completion (F2)
+// =====================================
+
+function toggleCompletion(id) {
+    // Find the selected assignment.
+    const assignment = assignments.find(
+        item => item.id === id
+    );
+    if (!assignment) return;
+    // Change completion status.
+    assignment.completed = !assignment.completed;
+    // Save updated assignments.
+    if (!saveAssignments()) {
+        assignment.completed = !assignment.completed;
+        return;
+    }
+    // Refresh the assignment display.
+    displayAssignments();
+}
+
+// =====================================
+// 8. Delete individual assignments (F4)
+// =====================================
+function deleteAssignment(id) {
+    // Store the original assignments.
+    const previousAssignments = [...assignments];
+    // Remove only the selected assignment.
+    assignments = assignments.filter(
+        assignment => assignment.id !== id
+    );
+    // Save updated assignments.
+    if (!saveAssignments()) {
+        assignments = previousAssignments;
+        return;
+    }
+    // Refresh the assignment display.
+    displayAssignments();
+    // Show confirmation.
+    showSuccess("Assignment deleted successfully!");
+}
 
 // =====================================
 // 9. Filter assignments (F3)
 // =====================================
-// When a filter is selected:
-
-// 1. Update the active filter.
-// 2. If All is selected, display every assignment.
-// 3. If Incomplete is selected, display assignments
-//    where completed is false.
-// 4. If Completed is selected, display assignments
-//    where completed is true.
-// 5. Display an appropriate empty-filter message
-//    when there are no matching assignments.
-
-
-// =====================================
-// 10. Delete assignments (F4)
-// =====================================
-// When a delete button is clicked:
-
-// 1. Identify the selected assignment by ID.
-// 2. Remove only that assignment from the array.
-// 3. Update the assignment display.
-// 4. Save the updated array.
-// 5. Display "Assignment deleted".
-
+filterButtons.forEach(button => {
+    button.addEventListener("click", () => {
+        const filter = button.textContent.trim();
+        // Handle Clear All separately.
+        if (filter === "Clear All") {
+            clearAllAssignments();
+            return;
+        }
+        // Update current filter.
+        currentFilter = filter;
+        // Refresh assignment display.
+        displayAssignments();
+        // Highlight active filter.
+        filterButtons.forEach(item => {
+            item.setAttribute("aria-pressed", "false");
+        });
+        button.setAttribute("aria-pressed", "true");
+    });
+});
 
 // =====================================
-// 11. Clear all assignments
+// 10. Clear all assignments
 // =====================================
-// When Clear All is clicked:
-
-// 1. Open a confirmation dialog.
-// 2. Give the user Cancel and Clear All options.
-// 3. If Cancel is selected, do not change anything.
-// 4. If confirmed, remove every assignment.
-// 5. Clear the Local Storage key.
-// 6. Reset the filter to All.
-// 7. Update the page to show the empty state.
-// 8. Keep any unfinished form information unchanged.
-
+function clearAllAssignments() {
+    // Check whether assignments exist.
+    if (assignments.length === 0) {
+        showError("There are no assignments to clear.");
+        return;
+    }
+    // Ask for confirmation.
+    const confirmed = confirm(
+        "Are you sure you want to delete all assignments?"
+    );
+    if (!confirmed) return;
+    // Store existing assignments in case saving fails.
+    const previousAssignments = [...assignments];
+    // Remove all assignments.
+    assignments = [];
+    // Save the empty array.
+    if (!saveAssignments()) {
+        assignments = previousAssignments;
+        displayAssignments();
+        return;
+    }
+    // Reset filter to All.
+    currentFilter = "All";
+    // Refresh the page display.
+    displayAssignments();
+    // Highlight All filter.
+    filterButtons.forEach(button => {
+        button.setAttribute(
+            "aria-pressed",
+            button.textContent.trim() === "All" ? "true" : "false"
+        );
+    });
+    // Show confirmation.
+    showSuccess("All assignments cleared!");
+}
 
 // =====================================
-// 12. Event listeners
+// 11. Success and error messages
 // =====================================
-// Listen for the assignment form submission.
-// Listen for completion checkbox changes.
-// Listen for filter selection changes.
-// Listen for individual delete button clicks.
-// Listen for the Clear All button.
-// Listen for confirmation and cancellation.
-// Connect each event to its appropriate function.
+function showSuccess(message) {
+    successMessage.textContent = message;
+    successMessage.hidden = false;
+    errorMessage.hidden = true;
+}
 
+function showError(message) {
+    errorMessage.textContent = message;
+    errorMessage.hidden = false;
+    successMessage.hidden = true;
+}
 
 // =====================================
-// 13. Progression tracking
+// 12. Progression tracking
 // =====================================
-// Calculate the total number of assignments.
-// Calculate the number of completed assignments.
-// Calculate the number of incomplete assignments.
-// Update the displayed counts.
+function updateProgress() {
+    // Calculate total assignments.
+    const totalAssignments = assignments.length;
+    // Calculate completed assignments.
+    const completedAssignments = assignments.filter(
+        assignment => assignment.completed
+    ).length;
+    // Calculate incomplete assignments.
+    const incompleteAssignments =
+        totalAssignments - completedAssignments;
+    // Return the assignment totals.
+    return {
+        total: totalAssignments,
+        completed: completedAssignments,
+        incomplete: incompleteAssignments
+    };
+}
+
+// =====================================
+// 13. Start the application
+// =====================================
+function initializeApp() {
+    // Load saved assignments or sample assignments.
+    loadAssignments();
+    // Display all assignments.
+    displayAssignments();
+    // Hide feedback messages on startup.
+    successMessage.hidden = true;
+    errorMessage.hidden = true;
+    // Set initial active filter to All.
+    filterButtons.forEach(button => {
+        button.setAttribute(
+            "aria-pressed",
+            button.textContent.trim() === "All" ? "true" : "false"
+        );
+    });
+    // Calculate assignment progress.
+    updateProgress();
+}
+
+// =====================================
+// Start application
+// =====================================
+initializeApp();
