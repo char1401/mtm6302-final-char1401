@@ -70,6 +70,13 @@ input:focus-visible {
     background-color: #5068b5;
 }
 
+/* Active filter button */
+.header nav button[aria-pressed="true"] {
+    background-color: white;
+    color: #3049a0;
+    border-color: white;
+}
+
 /* Layout */
 .container {
     width: min(1200px, calc(100% - 48px));
@@ -78,6 +85,25 @@ input:focus-visible {
     grid-template-columns: minmax(280px, 330px) minmax(0, 1fr);
     align-items: start;
     gap: 20px;
+}
+
+/* Assignment progress summary */
+.progress-summary {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 16px;
+}
+
+.progress-summary p {
+    background-color: white;
+    border: 1px solid #c5cce3;
+    border-radius: 7px;
+    padding: 10px 14px;
+    margin: 0;
+    font-size: 14px;
+    font-weight: 600;
+    color: #293653;
 }
 
 /* Add assignment form */
@@ -173,6 +199,17 @@ input:focus-visible {
     font-size: 24px;
 }
 
+/* Smooth button interactions */
+button {
+    transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+/* Keyboard focus for radio buttons */
+#assignment-form input[type="radio"]:focus-visible {
+    outline: 3px solid #f0a629;
+    outline-offset: 3px;
+}
+
 /* Success message */
 .message.success,
 .success-message {
@@ -215,14 +252,20 @@ input:focus-visible {
     min-height: 115px;
 }
 
-/* Rounded card corners */
+/* Assignment card corners */
+.assignment-card {
+    border-radius: 0;
+}
+
 .assignment-card:first-of-type {
-    border-radius: 9px 9px 0 0;
+    border-top-left-radius: 9px;
+    border-top-right-radius: 9px;
 }
 
 .assignment-card:last-of-type {
     border-bottom: 1px solid #c5cce3;
-    border-radius: 0 0 9px 9px;
+    border-bottom-left-radius: 9px;
+    border-bottom-right-radius: 9px;
 }
 
 /* Checkbox */
